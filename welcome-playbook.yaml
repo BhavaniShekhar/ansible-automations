@@ -1,0 +1,8 @@
+---
+ - name: Welcome to Ansible Playbook
+   hosts: localhost
+    
+   tasks:
+   - name: Prints greeting message
+     debug:
+       msg: "Welcome To VybhavaTechnologies from localhost"
