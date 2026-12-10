@@ -1,0 +1,15 @@
+---
+ - name: Monitor CPU and Mem
+   hosts: all
+   tasks:
+   - name: Find CPU load
+     shell: uptime
+     register: up_time
+   - debug:
+       var: up_time.stdout_lines
+        
+   - name: Find RAM Size
+     shell: free -m
+     register: free_ram
+   - debug:
+       var: free_ram.stdout_lines

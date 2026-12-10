@@ -1,0 +1,33 @@
+---
+ -  name: First playbook
+    hosts: web
+    tasks:
+      - name: test command
+        command: hostname
+        register: output
+ 
+      - debug: var=output
+ 
+      - name: test a script
+        script: remoterun.sh
+        register: scriptout
+ 
+      - debug:
+          msg: "{{ scriptout.stdout }}"
+ 
+ - name: another play
+   hosts: web
+   tasks:
+     - name: Install webserver
+       become: yes
+       become_user: root
+       apt:
+         name: httpd
+         state: present
+ 
+     - name: Start webserver
+       become: yes
+       become_user: root
+       service:
+          name: httpd
+          state: started

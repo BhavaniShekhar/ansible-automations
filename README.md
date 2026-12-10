@@ -1,45 +1,40 @@
-
 # Ansible Configuration Management Automations
 
 My Ansible learnings from the basics to advance level explorations which are related to my DevOpsHunter blog.
 
 ```bash
 git clone https://github.com/BhavaniShekhar/ansible-automations.git
-cd ansible-automations
 ```
 
 Worked examples of Basic learnings included into these Playbooks mostly targeted on Ubuntu as managed machine. Exploring as many as possible modules and roles in the Ansible are covered in this repo.
 
 To run on the killercoda lab you can run the following commands to have Ansible playground ready to use:
 
-```bash
-sudo apt update
-sudo apt install software-properties-common
-sudo add-apt-repository --yes --update ppa:ansible/ansible
-sudo apt install ansible
-```
-
-
 1 Start the three node containers with Docker Compose
 
 ```bash
 cd ansible-automations && bash docker-nodes.sh  
 cd /root && (docker compose up -d || docker-compose up -d)
-docker ps --filter "name=node-"
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 ```
-2. Run the script to generate inventory.ini and ansible.cfg
+
+2. Run the script to generate inventory.ini and ansible.cfg and also installs Ansible
 
 ```bash
-/root/generate_inventory.sh
+bash inv_prep.sh
 ```
+
 Verification: The script prints /root/inventory.ini listing node-1 (8081), node-2 (8082), and node-3 (8083) without errors.
 
-3. Verify reachability across 3 nodes using ping module
+3. Verify reachability across three nodes using ping module
 
 ```bash
 cd /root && ansible all -m ping -o
 ```
+
 Verification: All three nodes (node-1, node-2, node-3) return SUCCESS with "ping": "pong".
+
+Your Ansible Playground ready to play.
 
 More detailed learnings available on my blog links given here:
 
