@@ -21,7 +21,7 @@ docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 2. Run the script to generate inventory.ini and ansible.cfg and also installs Ansible
 
 ```bash
-bash inv_prep.sh
+bash ~/ansible-automations/inv_prep.sh
 ```
 
 Verification: The script prints /root/inventory.ini listing node-1 (8081), node-2 (8082), and node-3 (8083) without errors.

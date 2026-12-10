@@ -1,0 +1,1 @@
+echo "I'm in remote host $(hostname) and my IP address is $(hostname -I) and today is $(date)" > /tmp/remote.txt

@@ -1,6 +1,7 @@
 ---
  - name: Monitor CPU and Mem
    hosts: all
+   gather_facts: no
    tasks:
    - name: Find CPU load
      shell: uptime
