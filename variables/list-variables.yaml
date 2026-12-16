@@ -1,0 +1,31 @@
+# This playbook is used to list variables from ansible playbook
+# To run this playbook, use the following command:
+# ansible-playbook list-variables.yaml
+
+ - name: List variables from ansible playbook
+   hosts: localhost
+   gather_facts: no
+   vars:
+     mylearning_list: ['Linux','git','Jenkins','Docker','Kubernetes','Ansible']
+   tasks:
+     - name: printing list
+       debug:
+         msg:
+         - "mylearning_list:"
+         - "{{  mylearning_list  }}"
+ 
+     - name: Concatenate a list to string
+       set_fact:
+         my_string: "{{ mylearning_list | join(',') }}"
+     - name: Print the String
+       debug:
+         msg: "{{ my_string }}"
+ 
+     - name: printing list element
+       debug:
+         msg: "mylearning_list: {{  mylearning_list[1] }}"
+     - name: printing list range of elements
+       debug:
+         msg:
+         - "mylearning_list[3:5]:"
+         - "{{  mylearning_list[3:5]  }}"

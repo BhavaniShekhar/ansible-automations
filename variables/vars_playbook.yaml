@@ -1,0 +1,15 @@
+---
+# This is an ansible-playbook to illustrate the use of magic variables in ansible
+# To run this playbook, use the following command:
+# ansible-playbook vars_playbook.yaml
+
+- hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: print all magic variables
+      debug:
+        var: vars
+
+    - name: print one magic variable ansible_version
+      debug:
+        msg: "The version is {{ vars.ansible_version.full }}"

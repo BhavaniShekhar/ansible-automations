@@ -1,7 +1,7 @@
 ---
  - name: Welcome to Ansible Playbook
    hosts: localhost
-    
+   gather_facts: no
    tasks:
    - name: Prints greeting message
      debug:

@@ -1,0 +1,16 @@
+---
+# This is an ansible-playbook to illustrate the use of complex data types in ansible
+# To run this playbook, use the following command:  
+# ansible-playbook dict_variables.yaml
+ - name: Dictionaries in ansible
+   hosts: localhost
+   gather_facts: false
+   vars:
+     webserverosfam: {"el":"httpd","ubuntu":"apache2"}
+   tasks:
+     - debug:
+         msg:
+           - "webserverosfam.keys {{ webserverosfam.keys() }}"
+           - "webserverosfam {{ webserverosfam }}"
+           - "webserverosfam type {{ webserverosfam |type_debug }}"
+           - "webserverosfam[el] {{ webserverosfam['el'] }}"

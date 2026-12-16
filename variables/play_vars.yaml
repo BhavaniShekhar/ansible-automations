@@ -1,0 +1,27 @@
+---
+# This is an ansible-playbook to illustrate the use of complex data types in ansible
+# To run this playbook, use the following command:   
+# ansible-playbook play_vars.yaml
+
+- hosts: localhost
+  gather_facts: no
+  vars:
+    play_vars:
+      - order: 1st word
+        value: ansible
+      - order: 2nd word
+        value: is
+      - order: 3rd word
+        value: fine
+  tasks:
+    - name: print play_vars
+      debug:
+        var: play_vars
+
+    - name: access to the array
+      debug:
+        msg: "{{ play_vars[1].order }}"
+
+    - name: join variables
+      debug:
+        msg: "{{ play_vars[0].value}} {{ play_vars[1].value }} {{ play_vars[2].value }}"

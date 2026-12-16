@@ -1,0 +1,27 @@
+# This is an ansible-playbook to illustrate the use of complex data types in ansible
+# To run this playbook, use the following command:
+# ansible-playbook json_query.yaml
+
+ - name: Complex data types in ansible
+   hosts: localhost
+   gather_facts: no
+   vars:
+     it_team: 
+       - name: "Pavan Devarakonda"
+         age: 54
+         skills:
+           - "Python"
+           - "Ansible"
+           - "Docker"
+      - name: "Priyanka Kuna"
+         age: 30
+         skills:
+           - "Java"
+           - "Spring Boot"
+           - "Middleware"
+    tasks:
+     - name: printing name of it_team
+       debug:
+         msg:
+         - "it_team member names:"
+         - "{{  it_team |json_query('[].name')  }}"

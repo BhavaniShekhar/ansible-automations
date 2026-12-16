@@ -1,0 +1,20 @@
+---
+# This is an ansible-playbook to illustrate the use of variables in ansible
+# To run this playbook, use the following command:
+# ansible-playbook variables-01.yaml
+
+ - name: Basic varibles usage in ansible
+   hosts: localhost
+   gather_facts: false
+   vars:
+     a: "Vybhava Technologies"
+     b: yes
+     n: 100
+     m: 500.99
+   tasks:
+     - debug:
+         msg:
+           - "a= {{ a }} a type: {{ a |type_debug }}"
+           - "b= {{ b }} b type: {{ b |type_debug }}"
+           - "n= {{ n }} n type: {{ n |type_debug }}"
+           - "m= {{ m }} m type: {{ m |type_debug }}"
